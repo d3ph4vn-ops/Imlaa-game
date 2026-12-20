@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMLA'I — Arabic Learning Quest</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap');
+:root{--ink:#17212b;--navy:#172a3a;--cream:#fff8df;--yellow:#ffd84d;--mint:#8de0c0;--pink:#ff8fa3;--blue:#8bc9ff;--line:#17212b}
+*{box-sizing:border-box}body{margin:0;background:#162b3a;color:var(--ink);font-family:Prompt,system-ui,sans-serif;min-height:100vh;padding:18px;background-image:radial-gradient(#29485a 1.5px,transparent 1.5px);background-size:16px 16px}
+button,input{font:inherit}button{cursor:pointer;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);font-weight:800;color:var(--ink);background:var(--yellow);padding:12px 16px;border-radius:7px}button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}button.secondary{background:var(--mint)}button.pink{background:var(--pink)}button.blue{background:var(--blue)}button:disabled{opacity:.5;cursor:not-allowed}
+.app{max-width:900px;margin:0 auto;background:var(--cream);border:5px solid var(--line);box-shadow:9px 9px 0 #091721;border-radius:12px;overflow:hidden;min-height:90vh}
+header{background:var(--navy);color:white;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:5px solid var(--line)}
+.logo{font-size:clamp(22px,5vw,34px);font-weight:800;letter-spacing:1px;color:var(--yellow);text-shadow:3px 3px #000}.sub{font-size:12px;color:#c8dce7}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}.top-actions button{font-size:12px;padding:7px 10px}
+main{padding:clamp(16px,4vw,32px)}.screen{display:none}.screen.active{display:block}
+.hero{text-align:center;padding:22px 8px}.pixel-hero{font-size:64px;line-height:1.2;filter:drop-shadow(4px 4px 0 #17212b)}h1{font-size:clamp(25px,6vw,42px);margin:8px 0;color:var(--navy)}h2{margin:4px 0 12px;color:var(--navy)}p{line-height:1.6}.panel{background:white;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:18px;border-radius:8px;margin:14px 0}
+.field{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}.field input{min-width:0;width:min(100%,310px);padding:12px;border:3px solid var(--line);border-radius:6px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0}.tile{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px}.tile span{font-size:30px}.small{font-size:12px;color:#52616b}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.progress{height:16px;border:3px solid var(--line);background:#e5e5e5;border-radius:4px;overflow:hidden;margin:10px 0}.bar{height:100%;background:var(--mint);width:0;transition:width .2s}.question{font-size:clamp(20px,4vw,28px);font-weight:800;text-align:center;margin:22px 0}.arabic{font-family:Tahoma,Arial,sans-serif;font-size:clamp(25px,6vw,38px);direction:rtl;line-height:1.8;text-align:center}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answers button{min-height:64px;background:white}.answers button.correct{background:#8de0c0}.answers button.wrong{background:#ff8fa3}.feedback{text-align:center;font-weight:800;min-height:28px;margin:14px}.timer{font-size:18px;font-weight:800;background:#fff;border:3px solid var(--line);padding:5px 12px;border-radius:6px}.pill{display:inline-block;background:var(--blue);border:2px solid var(--line);padding:4px 9px;border-radius:5px;font-size:12px;font-weight:800}.footer{text-align:center;padding:12px;color:#b8cbd5;font-size:11px;background:var(--navy)}
+.list{padding-left:22px;line-height:1.9}.hidden{display:none!important}
+@media(max-width:520px){body{padding:7px}.app{min-height:96vh}.answers{grid-template-columns:1fr}header{align-items:flex-start}.top-actions{max-width:130px}.top-actions button{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div><div class="logo">▣ IMLA'I</div><div class="sub">ARABIC LEARNING QUEST</div></div>
+ <div class="top-actions"><button class="secondary" id="soundBtn" onclick="toggleSound()">🔊 เสียงเปิด</button><button class="blue" onclick="goHome()">⌂ HOME</button></div>
+</header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><div class="pixel-hero">🕹️📚</div><h1>ยินดีต้อนรับสู่ IMLA'I</h1><p>ฝึกภาษาอาหรับให้เก่งขึ้นทีละด่าน!</p>
+ <div class="field"><input id="nickname" maxlength="16" placeholder="ใส่ชื่อผู้เล่นของคุณ"><button onclick="saveName()">เริ่มผจญภัย ▶</button></div>
+ <div class="small">คะแนนและสถิติจะบันทึกไว้ในอุปกรณ์นี้</div></div>
+ <div class="panel row"><div><b>⭐ XP ของฉัน</b><div class="small" id="homeXp">0 XP · Level 1</div></div><div><b>🏆 สถิติสูงสุด</b><div class="small" id="homeBest">0 คะแนน</div></div></div>
+ <h2>เลือกหมวดการเรียน</h2>
+ <div class="grid">
+  <button class="tile" onclick="chooseCategory('reading')"><span>📖</span>READING<small>การอ่าน</small></button>
+  <button class="tile" onclick="chooseCategory('listening')"><span>🎧</span>LISTENING<small>การฟัง</small></button>
+  <button class="tile" onclick="chooseCategory('writing')"><span>✍️</span>WRITING<small>การเขียน</small></button>
+ </div>
+ <div class="panel"><b>วิธีเล่น</b><p class="small">เลือกหมวดและระดับ จากนั้นตอบคำถาม 20 ข้อ มีเวลา 25 วินาทีต่อข้อ ตอบถูกได้คะแนนและ XP</p></div>
+</section>
+<section id="setup" class="screen">
+ <button class="secondary" onclick="show('home')">← กลับ</button><h1 id="setupTitle">เลือกโหมด</h1>
+ <div class="panel"><b>ระดับความยาก</b><div class="grid"><button onclick="setDifficulty('easy',this)" class="secondary">🌱 ง่าย</button><button onclick="setDifficulty('medium',this)" class="blue">⚡ ปานกลาง</button><button onclick="setDifficulty('hard',this)" class="pink">🔥 ยาก</button></div>
+ <b>รูปแบบกิจกรรม</b><div class="grid">
+ <button onclick="setMode('quiz',this)">❓ Quiz<small>เลือกตอบ</small></button>
+ <button onclick="setMode('listening',this)">🔊 Listen<small>ฟังแล้วตอบ</small></button>
+ <button onclick="setMode('writing',this)">⌨️ Write<small>พิมพ์คำตอบ</small></button>
+ </div><p class="small">Listening ใช้เสียงอ่านภาษาอาหรับจากระบบของอุปกรณ์ หากไม่มีเสียง Arabic ในเครื่อง อาจอ่านไม่ได้</p>
+ <button class="pink" style="width:100%" onclick="startGame()">เริ่มเล่น 20 ข้อ ▶</button></div>
+</section>
+<section id="game" class="screen">
+ <div class="row"><span class="pill" id="gameLabel">READING · QUIZ</span><span class="timer">⏱ <span id="time">25</span>s</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="row small"><b id="qCount">ข้อ 1/20</b><b id="scoreNow">คะแนน 0</b></div>
+ <div id="prompt" class="question"></div><div id="arabic" class="arabic"></div>
+ <div id="listenControls" class="hidden" style="text-align:center;margin:12px"><button class="blue" onclick="speakCurrent()">🔊 ฟังอีกครั้ง</button></div>
+ <div id="answerArea" class="answers"></div>
+ <div id="feedback" class="feedback"></div>
+ <div style="text-align:center"><button id="nextBtn" class="pink hidden" onclick="nextQuestion()">ข้อต่อไป →</button></div>
+</section>
+<section id="result" class="screen">
+ <div class="hero"><div class="pixel-hero">🏆</div><h1>จบด่านแล้ว!</h1><h2 id="resultName"></h2><div class="panel"><div style="font-size:32px;font-weight:800" id="resultScore">0/20</div><p id="resultMessage"></p><b id="resultXp">+0 XP</b></div>
+ <button onclick="show('home');refreshHome()">กลับหน้าหลัก</button> <button class="secondary" onclick="startGame()">เล่นอีกครั้ง ↻</button></div>
+ <div class="panel"><h2>ทบทวนคำตอบ</h2><ol class="list" id="review"></ol></div>
+</section>
+<section id="leader" class="screen"><h1>🏆 Leaderboard</h1><p class="small">อันดับคะแนนสูงสุดบนอุปกรณ์นี้เท่านั้น (ยังไม่ใช่การแข่งขันออนไลน์)</p><div class="panel" id="leaderList"></div><button onclick="show('home')">กลับหน้าหลัก</button></section>
+</main><div class="footer">IMLA'I © Arabic Learning Quest · Learn • Practice • Level Up</div>
+</div>
+<script>
+const bank={
+reading:[
+['مَا مَعْنَى كَلِمَةِ «كِتَابٌ»؟','หนังสือ',['ปากกา','หนังสือ','โรงเรียน','บ้าน']],
+['مَا ضِدُّ «كَبِيرٌ»؟','صَغِيرٌ',['طَوِيلٌ','جَمِيلٌ','صَغِيرٌ','قَرِيبٌ']],
+['مَا جَمْعُ «طَالِبٌ»؟','طُلَّابٌ',['طَالِبَةٌ','طُلَّابٌ','كِتَابٌ','مُعَلِّمٌ']],
+['مَا مُفْرَدُ «كُتُبٌ»؟','كِتَابٌ',['كِتَابٌ','كَاتِبٌ','مَكْتَبٌ','كُتَّابٌ']],
+['مَا مَعْنَى «مَدْرَسَةٌ»؟','โรงเรียน',['โรงพยาบาล','โรงเรียน','ตลาด','ห้องสมุด']],
+['أَيُّهَا اسْمُ حَيَوَانٍ؟','أَسَدٌ',['قَلَمٌ','بَابٌ','أَسَدٌ','كُرْسِيٌّ']],
+['مَا ضِدُّ «جَدِيدٌ»؟','قَدِيمٌ',['قَدِيمٌ','سَرِيعٌ','نَظِيفٌ','قَوِيٌّ']],
+['مَا مَعْنَى «مَاءٌ»؟','น้ำ',['ไฟ','น้ำ','ลม','ดิน']],
+['أَيْنَ نَقْرَأُ الْكُتُبَ؟','فِي الْمَكْتَبَةِ',['فِي الْمَطْبَخِ','فِي الْمَكْتَبَةِ','فِي الْحَدِيقَةِ','فِي الْمَلْعَبِ']],
+['مَا مُؤَنَّثُ «مُعَلِّمٌ»؟','مُعَلِّمَةٌ',['مُعَلِّمَةٌ','طَالِبٌ','مُدِيرٌ','طَبِيبٌ']],
+['مَا مَعْنَى «سَرِيعٌ»؟','รวดเร็ว',['ช้า','รวดเร็ว','หนัก','ไกล']],
+['مَا ضِدُّ «نَشِيطٌ»؟','كَسْلَانُ',['قَوِيٌّ','ذَكِيٌّ','كَسْلَانُ','سَعِيدٌ']],
+['أَيُّهَا لَوْنٌ؟','أَزْرَقُ',['أَزْرَقُ','مَسْجِدٌ','مِفْتَاحٌ','طَعَامٌ']],
+['مَا مَعْنَى «صَدِيقٌ»؟','เพื่อน',['ครู','เพื่อน','พ่อ','พี่ชาย']],
+['مَا جَمْعُ «مَسْجِدٌ»؟','مَسَاجِدُ',['مَسْجِدَانِ','مَسَاجِدُ','مُسْلِمٌ','سَاجِدٌ']],
+['مَا مَعْنَى «جَافٌّ»؟','แห้ง',['เปียก','แห้ง','เย็น','สว่าง']],
+['مَا مَعْنَى «رَطْبٌ»؟','ชื้น',['แห้ง','ชื้น','แข็ง','ร้อน']],
+['مَا مَعْنَى «ذَكِيٌّ»؟','ฉลาด',['ขี้เกียจ','ฉลาด','เศร้า','หิว']],
+['مَا مَعْنَى «يَرْفُضُ»؟','ปฏิเสธ',['ยอมรับ','ปฏิเสธ','เริ่มต้น','เดิน']],
+['مَا مَعْنَى «الْقَرَارُ»؟','การตัดสินใจ',['การเดินทาง','การตัดสินใจ','การอ่าน','การเฉลิมฉลอง']]
+],
+listening:[
+['ฟังคำศัพท์ แล้วเลือกความหมาย','كِتَابٌ',['หนังสือ','ปากกา','โต๊ะ','ประตู']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','مَدْرَسَةٌ',['ตลาด','โรงเรียน','บ้าน','สวน']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','قَلَمٌ',['ดินสอ/ปากกา','หนังสือ','เก้าอี้','น้ำ']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','مَاءٌ',['ไฟ','น้ำ','ลม','ดิน']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','صَدِيقٌ',['เพื่อน','ครู','นักเรียน','พ่อ']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','كَبِيرٌ',['เล็ก','ใหญ่','ใหม่','เก่า']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','صَغِيرٌ',['เล็ก','ใหญ่','สูง','เร็ว']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','جَمِيلٌ',['สวยงาม','น่าเกลียด','ยาก','ไกล']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','سَرِيعٌ',['รวดเร็ว','ช้า','หนัก','เบา']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','قَدِيمٌ',['เก่า','ใหม่','สะอาด','ใกล้']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','أَسَدٌ',['สิงโต','แมว','ม้า','นก']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','مُعَلِّمٌ',['ครูผู้ชาย','นักเรียน','แพทย์','วิศวกร']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','مَكْتَبَةٌ',['ห้องสมุด','โรงอาหาร','โรงพยาบาล','สนามกีฬา']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','نَظِيفٌ',['สะอาด','สกปรก','เปียก','แห้ง']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','الْقَرَارُ',['การตัดสินใจ','การเฉลิมฉลอง','ภาษา','อารยธรรม']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','الِاحْتِفَالُ',['การเฉลิมฉลอง','การปฏิเสธ','การเรียน','การเดิน']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','ذَكِيٌّ',['ฉลาด','เศร้า','หิว','เหนื่อย']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','يَرْفُضُ',['ปฏิเสธ','ยอมรับ','เขียน','อ่าน']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','مُضِيءٌ',['สว่าง','มืด','แห้ง','ชื้น']],
+['ฟังคำศัพท์ แล้วเลือกความหมาย','رَطْبٌ',['ชื้น','แห้ง','แข็ง','ร้อน']]
+],
+writing:[
+['เลือกการสะกดคำว่า “นักเรียน” ให้ถูกต้อง','طَالِبٌ',['طَالِبٌ','طَلِبٌ','طَالَبٌ','طُلُبٌ']],
+['เลือกการสะกดคำว่า “โรงเรียน” ให้ถูกต้อง','مَدْرَسَةٌ',['مَدْرَسَةٌ','مَدْرِسَةٌ','مُدْرَسَةٌ','مَدْرَسَه']],
+['เลือกการสะกดคำว่า “หนังสือ” ให้ถูกต้อง','كِتَابٌ',['كِتَابٌ','كَتِيبٌ','كُتَابٌ','كِتَبٌ']],
+['เลือกการสะกดคำว่า “ครู” ให้ถูกต้อง','مُعَلِّمٌ',['مُعَلِّمٌ','مَعْلَمٌ','مُعَلَمٌ','مِعْلَامٌ']],
+['เลือกการสะกดคำว่า “ห้องสมุด” ให้ถูกต้อง','مَكْتَبَةٌ',['مَكْتَبَةٌ','مَكْتَبٌ','مُكْتَبَةٌ','مَكْتَبَه']],
+['เลือกการสะกดคำว่า “เพื่อน” ให้ถูกต้อง','صَدِيقٌ',['صَدِيقٌ','صَدَقٌ','سَدِيقٌ','صَدِقٌ']],
+['เลือกการสะกดคำว่า “สวยงาม” ให้ถูกต้อง','جَمِيلٌ',['جَمِيلٌ','جَمَالٌ','جُمَيْلٌ','جَمِلٌ']],
+['เลือกการสะกดคำว่า “รวดเร็ว” ให้ถูกต้อง','سَرِيعٌ',['سَرِيعٌ','سَرَعٌ','سَرِيْعَ','صَرِيعٌ']],
+['เลือกการสะกดคำว่า “เก่า” ให้ถูกต้อง','قَدِيمٌ',['قَدِيمٌ','قَدَمٌ','قُدِيمٌ','كَدِيمٌ']],
+['เลือกการสะกดคำว่า “น้ำ” ให้ถูกต้อง','مَاءٌ',['مَاءٌ','مَأٌ','مَائٌ','مُاءٌ']],
+['เลือกการสะกดคำว่า “สิงโต” ให้ถูกต้อง','أَسَدٌ',['أَسَدٌ','أَسِدٌ','إَسَدٌ','أُسُدٌ']],
+['เลือกการสะกดคำว่า “สะอาด” ให้ถูกต้อง','نَظِيفٌ',['نَظِيفٌ','نَضِيفٌ','نَظَافٌ','نَزِيفٌ']],
+['เลือกการสะกดคำว่า “ฉลาด” ให้ถูกต้อง','ذَكِيٌّ',['ذَكِيٌّ','زَكِيٌّ','ذَكَيٌّ','ذَكِيٌ']],
+['เลือกการสะกดคำว่า “แห้ง” ให้ถูกต้อง','جَافٌّ',['جَافٌّ','جَفٌّ','جَوْفٌ','جَافِي']],
+['เลือกการสะกดคำว่า “ชื้น” ให้ถูกต้อง','رَطْبٌ',['رَطْبٌ','رُطُبٌ','رَطَبٌ','رَتْبٌ']],
+['เลือกการสะกดคำว่า “สว่าง” ให้ถูกต้อง','مُضِيءٌ',['مُضِيءٌ','مُضِيئٌ','مَضِيءٌ','مُضَاءٌ']],
+['เลือกการสะกดคำว่า “ปฏิเสธ” ให้ถูกต้อง','يَرْفُضُ',['يَرْفُضُ','يَرْفَضُ','يَرْفِضُ','يَرْفُزُ']],
+['เลือกการสะกดคำว่า “การตัดสินใจ” ให้ถูกต้อง','الْقَرَارُ',['الْقَرَارُ','الْقِرَارُ','الْكَرَارُ','الْقَرَرُ']],
+['เลือกการสะกดคำว่า “การเฉลิมฉลอง” ให้ถูกต้อง','الِاحْتِفَالُ',['الِاحْتِفَالُ','الِحْتِفَالُ','الِاحْتِفِلُ','الِاحْتَفَالُ']],
+['เลือกการสะกดคำว่า “ภาษา” ให้ถูกต้อง','لُغَةٌ',['لُغَةٌ','لَغَةٌ','لُغَهٌ','لُغَتٌ']]
+]};
+let category='reading',mode='quiz',difficulty='medium',questions=[],index=0,score=0,timeLeft=25,timer=null,locked=false,soundOn=true,player='Player',review=[];
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function saveName(){player=$('nickname').value.trim()||'Player';localStorage.setItem('imlai_name',player);show('setup')}
+function chooseCategory(c){category=c;$('setupTitle').textContent=({reading:'📖 READING',listening:'🎧 LISTENING',writing:'✍️ WRITING'})[c];show('setup')}
+function setDifficulty(d,b){difficulty=d;b.parentElement.querySelectorAll('button').forEach(x=>x.style.outline='');b.style.outline='4px solid #17212b'}
+function setMode(m,b){mode=m;b.parentElement.querySelectorAll('button').forEach(x=>x.style.outline='');b.style.outline='4px solid #17212b'}
+function startGame(){clearInterval(timer);questions=bank[category].map((q,i)=>({q:q[0],word:q[1],opts:q[2],correct:q[2].indexOf(q[1])}));index=0;score=0;review=[];show('game');renderQuestion()}
+function renderQuestion(){locked=false;timeLeft=difficulty==='easy'?30:difficulty==='hard'?20:25;$('time').textContent=timeLeft;$('feedback').textContent='';$('nextBtn').classList.add('hidden');$('qCount').textContent=`ข้อ ${index+1}/20`;$('scoreNow').textContent=`คะแนน ${score}`;$('bar').style.width=(index/20*100)+'%';$('gameLabel').textContent=category.toUpperCase()+' · '+mode.toUpperCase();let q=questions[index];$('prompt').textContent=q.q;$('arabic').textContent=mode==='quiz'?'':q.word;$('listenControls').classList.toggle('hidden',mode!=='listening');let area=$('answerArea');area.innerHTML='';
+if(mode==='writing'){let inp=document.createElement('input');inp.placeholder='พิมพ์คำตอบภาษาอาหรับ';inp.dir='rtl';inp.style.cssText='grid-column:1/-1;padding:14px;border:3px solid #17212b;border-radius:6px;font-size:24px';let btn=document.createElement('button');btn.textContent='ตรวจคำตอบ';btn.onclick=()=>checkWritten(inp.value);area.append(inp,btn)}
+else{q.opts.forEach((op,i)=>{let b=document.createElement('button');b.textContent=op;b.dir=/[\u0600-\u06FF]/.test(op)?'rtl':'ltr';b.onclick=()=>answer(i,b);area.appendChild(b)})}
+if(mode==='listening')speakCurrent();timer=setInterval(()=>{timeLeft--;$('time').textContent=timeLeft;if(timeLeft<=5&&timeLeft>0)beep(520,80);if(timeLeft<=0){clearInterval(timer);if(!locked){locked=true;$('feedback').textContent='หมดเวลา! คำตอบคือ '+q.word;review.push({q:q.q,a:q.word,ok:false});$('nextBtn').classList.remove('hidden');playTone(170,220)}}},1000)}
+function answer(i,b){if(locked)return;locked=true;clearInterval(timer);let q=questions[index],ok=i===q.correct;if(ok){score+=difficulty==='hard'?15:difficulty==='easy'?5:10;b.classList.add('correct');$('feedback').textContent='ถูกต้อง! +คะแนน';playTone(760,130)}else{b.classList.add('wrong');$('feedback').textContent='ยังไม่ถูก คำตอบคือ '+q.word;playTone(190,180);$('answerArea').querySelectorAll('button').forEach((x,j)=>{if(j===q.correct)x.classList.add('correct')})}review.push({q:q.q,a:q.word,ok});$('scoreNow').textContent='คะแนน '+score;$('nextBtn').classList.remove('hidden')}
+function checkWritten(v){if(locked)return;let q=questions[index],norm=s=>s.replace(/[\u064B-\u065F\u0670ـ\s]/g,'');let ok=norm(v)===norm(q.word);locked=true;clearInterval(timer);if(ok){score+=difficulty==='hard'?15:difficulty==='easy'?5:10;$('feedback').textContent='ถูกต้อง! +คะแนน';playTone(760,130)}else{$('feedback').textContent='คำตอบที่ถูกคือ '+q.word;playTone(190,180)}review.push({q:q.q,a:q.word,ok});$('scoreNow').textContent='คะแนน '+score;$('nextBtn').classList.remove('hidden')}
+function nextQuestion(){index++;if(index>=20){finish()}else renderQuestion()}
+function finish(){clearInterval(timer);let gained=score;let xp=Number(localStorage.getItem('imlai_xp')||0)+gained;localStorage.setItem('imlai_xp',xp);let best=Math.max(Number(localStorage.getItem('imlai_best')||0),score);localStorage.setItem('imlai_best',best);let scores=JSON.parse(localStorage.getItem('imlai_scores')||'[]');scores.push({name:player,score,date:new Date().toLocaleDateString('th-TH')});scores.sort((a,b)=>b.score-a.score);localStorage.setItem('imlai_scores',JSON.stringify(scores.slice(0,10)));$('resultName').textContent=player;$('resultScore').textContent=score+' / '+(20*(difficulty==='hard'?15:difficulty==='easy'?5:10));$('resultMessage').textContent=score>=160?'ยอดเยี่ยม! ผ่านด่านอย่างสวยงาม':score>=100?'ทำได้ดีมาก ฝึกต่ออีกนิด!':'ลองทบทวนคำศัพท์แล้วกลับมาใหม่ได้';$('resultXp').textContent='+'+gained+' XP';$('review').innerHTML=review.map((r,i)=>`<li>${r.ok?'✅':'❌'} ${escapeHtml(r.q)} — <b>${escapeHtml(r.a)}</b></li>`).join('');show('result');playTone(900,250)}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function refreshHome(){let xp=Number(localStorage.getItem('imlai_xp')||0);$('homeXp').textContent=xp+' XP · Level '+(Math.floor(xp/200)+1);$('homeBest').textContent=(localStorage.getItem('imlai_best')||0)+' คะแนน'}
+function goHome(){clearInterval(timer);show('home');refreshHome()}
+function toggleSound(){soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 เสียงเปิด':'🔇 เสียงปิด'}
+function playTone(freq,duration){if(!soundOn)return;try{let c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.type='square';g.gain.value=.045;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration/1000);o.onended=()=>c.close()}catch(e){}}
+function beep(f,d){playTone(f,d)}
+function speakCurrent(){if(!('speechSynthesis'in window)){ $('feedback').textContent='อุปกรณ์นี้ไม่รองรับเสียงอ่าน';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(questions[index].word);u.lang='ar-SA';u.rate=.78;speechSynthesis.speak(u)}
+function openLeader(){let a=JSON.parse(localStorage.getItem('imlai_scores')||'[]');$('leaderList').innerHTML=a.length?a.map((x,i)=>`<p>${i+1}. <b>${escapeHtml(x.name)}</b> — ${x.score} คะแนน <span class="small">${x.date}</span></p>`).join(''):'ยังไม่มีคะแนน';show('leader')}
+$('nickname').value=localStorage.getItem('imlai_name')||'';refreshHome();
+</script>
+</body>
+</html>
