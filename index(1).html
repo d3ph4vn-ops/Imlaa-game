@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172a3a">
+<title>IMLA'I — Nahw & Qawaid Quest</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap');
+:root{--ink:#17212b;--navy:#172a3a;--cream:#fff8df;--yellow:#ffd84d;--mint:#8de0c0;--pink:#ff8fa3;--blue:#8bc9ff;--line:#17212b}
+*{box-sizing:border-box}body{margin:0;background:#162b3a;color:var(--ink);font-family:Prompt,system-ui,sans-serif;min-height:100vh;padding:12px;background-image:radial-gradient(#29485a 1.5px,transparent 1.5px);background-size:16px 16px}
+button,input{font:inherit}button{cursor:pointer;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);font-weight:800;color:var(--ink);background:var(--yellow);padding:11px 14px;border-radius:7px}button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}button.secondary{background:var(--mint)}button.pink{background:var(--pink)}button.blue{background:var(--blue)}button:disabled{opacity:.48;cursor:not-allowed}
+.app{max-width:920px;margin:auto;background:var(--cream);border:5px solid var(--line);box-shadow:8px 8px 0 #091721;border-radius:12px;overflow:hidden;min-height:94vh}
+header{background:var(--navy);color:white;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:5px solid var(--line)}
+.logo{font-size:clamp(22px,5vw,34px);font-weight:800;color:var(--yellow);text-shadow:3px 3px #000}.sub{font-size:11px;color:#c8dce7}.top-actions{display:flex;gap:7px;flex-wrap:wrap}.top-actions button{font-size:11px;padding:7px 9px}
+main{padding:clamp(14px,4vw,30px)}.screen{display:none}.screen.active{display:block}.hero{text-align:center;padding:18px 6px}.pixel-hero{font-size:58px;line-height:1.2;filter:drop-shadow(4px 4px 0 #17212b)}
+h1{font-size:clamp(25px,6vw,40px);margin:8px 0;color:var(--navy)}h2{margin:5px 0 12px;color:var(--navy)}p{line-height:1.6}.panel{background:#fff;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:16px;border-radius:8px;margin:14px 0}
+.field{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}.field input{min-width:0;width:min(100%,300px);padding:11px;border:3px solid var(--line);border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:14px 0}.tile{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.tile span{font-size:30px}.small{font-size:12px;color:#52616b}.row{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.progress{height:15px;border:3px solid var(--line);background:#e5e5e5;border-radius:4px;overflow:hidden;margin:10px 0}.bar{height:100%;background:var(--mint);width:0;transition:width .2s}.question{font-size:clamp(18px,4vw,25px);font-weight:800;text-align:center;margin:18px 0}.arabic{font-family:Tahoma,Arial,sans-serif;font-size:clamp(24px,5.5vw,36px);direction:rtl;line-height:1.9;text-align:center;unicode-bidi:plaintext}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}.answers button{min-height:60px;background:#fff}.answers button.correct{background:#8de0c0}.answers button.wrong{background:#ff8fa3}.feedback{text-align:center;font-weight:800;min-height:28px;margin:12px}.timer{font-size:17px;font-weight:800;background:#fff;border:3px solid var(--line);padding:5px 11px;border-radius:6px}.pill{display:inline-block;background:var(--blue);border:2px solid var(--line);padding:4px 9px;border-radius:5px;font-size:12px;font-weight:800}
+.footer{text-align:center;padding:11px;color:#b8cbd5;font-size:11px;background:var(--navy)}.hidden{display:none!important}.tag{display:inline-block;border:2px solid var(--line);border-radius:5px;padding:3px 7px;font-size:11px;font-weight:700;background:#fff}.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.matchitem{min-height:68px;background:#fff;white-space:normal}.matchitem.selected{background:var(--yellow);outline:3px solid var(--navy)}.matchitem.done{background:var(--mint);opacity:.75}.wordbank{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px 0}.wordbank button{background:#fff;font-family:Tahoma,Arial,sans-serif;font-size:21px;direction:rtl}.built{min-height:72px;border:3px dashed #637887;background:#fff;border-radius:7px;padding:10px;display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;direction:rtl}.built button{background:var(--blue);font-family:Tahoma,Arial,sans-serif;font-size:20px}.explain{background:#eef7ff;border-left:5px solid #4685b5;padding:10px 12px;margin-top:10px;border-radius:5px;font-size:13px}
+@media(max-width:540px){body{padding:5px}.app{min-height:97vh}.answers{grid-template-columns:1fr}.matchgrid{grid-template-columns:1fr 1fr}.top-actions{max-width:145px}header{align-items:flex-start}}
+
+/* PIXEL QUEST THEME */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+:root{--ink:#f7f1d5;--navy:#17112e;--cream:#21183d;--yellow:#ffe45e;--mint:#72f1b8;--pink:#ff719a;--blue:#75c9ff;--line:#080612}
+body{background-color:#100c22;background-image:linear-gradient(rgba(111,83,170,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(111,83,170,.13) 1px,transparent 1px);background-size:16px 16px;color:var(--ink)}
+.app{background:#21183d;border:4px solid #080612;box-shadow:8px 8px 0 #05030d;border-radius:0}
+header{background:#17112e;border-bottom:4px solid #080612}
+.logo{font-family:'Press Start 2P',monospace;font-size:clamp(15px,3.5vw,24px);letter-spacing:1px;color:#ffe45e;text-shadow:3px 3px #8b3f9e}
+.sub{color:#cbb9ff;letter-spacing:1px}
+h1,h2{color:#ffe45e;text-shadow:2px 2px #8b3f9e}
+.panel,.timer,.pill,.tag,.field input,.built{border-radius:0!important;border:3px solid #080612!important;box-shadow:4px 4px 0 #080612}
+.panel{background:#302451;color:#fff4d0}
+.small{color:#d0c5ec}
+button{border-radius:0!important;border:3px solid #080612!important;box-shadow:4px 4px 0 #080612!important;image-rendering:pixelated;transition:transform .06s steps(2)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #080612!important}
+.answers button,.matchitem,.built{background:#3a2c5e;color:#fff4d0}
+.answers button.correct,.matchitem.done{background:#176b54;color:#fff}
+.answers button.wrong{background:#8c3154;color:#fff}
+.explain{background:#332651;color:#fff0c2;border-left:5px solid #ffe45e;border-radius:0}
+.progress{border-radius:0;background:#46365f}.bar{background:repeating-linear-gradient(90deg,#72f1b8 0 12px,#48bd92 12px 18px)}
+.footer{background:#17112e;color:#cbb9ff}
+@media(max-width:540px){.app{border-width:3px}.logo{font-size:14px}main{padding:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div><div class="logo">▣ IMLA'I</div><div class="sub">PIXEL RPG · NAHW & QAWAID QUEST</div></div>
+ <div class="top-actions"><button class="secondary" id="soundBtn" onclick="toggleSound()">🔊 เสียงเปิด</button><button class="blue" onclick="goHome()">⌂ HOME</button></div>
+</header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><div class="pixel-hero">🕹️📜</div><h1>IMLA'I: ด่านไวยากรณ์อาหรับ</h1><p>ฝึก نحو และ قواعد ระดับ ม.5 แบบเข้มข้น</p>
+ <div class="field"><input id="nickname" maxlength="16" placeholder="ใส่ชื่อผู้เล่น"><button onclick="saveName()">เริ่มผจญภัย ▶</button></div>
+ <div class="small">คะแนนและ XP บันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้</div></div>
+ <div class="panel row"><div><b>⭐ XP ของฉัน</b><div class="small" id="homeXp">0 XP · Level 1</div></div><div><b>🏆 คะแนนสูงสุด</b><div class="small" id="homeBest">0 คะแนน</div></div></div>
+ <h2>เลือกหมวดวิชา</h2>
+ <div class="grid">
+  <button class="tile" onclick="chooseCategory('nahw')"><span>📘</span>النَّحْوُ<small>Nahw · ไวยากรณ์และอิอ์รอบ</small></button>
+  <button class="tile" onclick="chooseCategory('qawaid')"><span>📚</span>الْقَوَاعِدُ<small>Qawaid · หลักภาษาและการใช้รูป</small></button>
+ </div>
+ <div class="panel"><b>🎮 รูปแบบเกม</b><p class="small">Quiz เลือกตอบ · Matching จับคู่ 20 คู่ · ترتيب الجملة เรียงคำเป็นประโยค 20 ข้อ</p><p class="small">ระดับยากเป็นค่าเริ่มต้น เหมาะสำหรับฝึกระดับ ม.5 ควรใช้เป็นแบบฝึกและตรวจทานกับตำรา/ครูผู้สอน</p></div>
+ <div class="row"><button class="blue" onclick="openLeader()">🏆 ตารางคะแนน</button><span class="tag">20 ข้อต่อรอบ</span></div>
+</section>
+<section id="setup" class="screen">
+ <button class="secondary" onclick="show('home')">← กลับ</button><h1 id="setupTitle">เลือกด่าน</h1>
+ <div class="panel"><b>ระดับความยาก</b><div class="grid"><button class="secondary" onclick="setDifficulty('medium',this)">⚡ ปานกลาง</button><button class="pink" onclick="setDifficulty('hard',this)">🔥 ยาก (ม.5)</button><button class="blue" onclick="setDifficulty('expert',this)">💀 ท้าทาย</button></div>
+ <b>รูปแบบกิจกรรม</b><div class="grid">
+ <button onclick="setMode('quiz',this)">❓ Quiz<small>เลือกตอบ 20 ข้อ</small></button>
+ <button onclick="setMode('matching',this)">🧩 Matching<small>จับคู่ 20 คู่</small></button>
+ <button onclick="setMode('ordering',this)">🔤 ترتيب<small>เรียงคำ 20 ข้อ</small></button>
+ </div>
+ <button class="pink" style="width:100%" onclick="startGame()">เริ่มด่าน ▶</button></div>
+</section>
+<section id="game" class="screen">
+ <div class="row"><span class="pill" id="gameLabel">NAHW · QUIZ</span><span class="timer">⏱ <span id="time">25</span>s</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="row small"><b id="qCount">ข้อ 1/20</b><b id="scoreNow">คะแนน 0</b></div>
+ <div id="prompt" class="question"></div><div id="arabic" class="arabic"></div>
+ <div id="answerArea" class="answers"></div>
+ <div id="feedback" class="feedback"></div><div id="explanation" class="explain hidden"></div>
+ <div style="text-align:center;margin-top:12px"><button id="submitBtn" class="pink hidden" onclick="submitOrder()">ตรวจคำตอบ</button> <button id="nextBtn" class="pink hidden" onclick="nextQuestion()">ข้อต่อไป →</button></div>
+</section>
+<section id="result" class="screen">
+ <div class="hero"><div class="pixel-hero">🏆</div><h1>ผ่านด่านแล้ว!</h1><h2 id="resultName"></h2><div class="panel"><div style="font-size:32px;font-weight:800" id="resultScore">0/20</div><p id="resultMessage"></p><b id="resultXp">+0 XP</b></div>
+ <button onclick="goHome()">กลับหน้าหลัก</button> <button class="secondary" onclick="startGame()">เล่นอีกครั้ง ↻</button></div>
+ <div class="panel"><h2>ทบทวนคำตอบ</h2><ol id="review" style="line-height:1.9;padding-left:22px"></ol></div>
+</section>
+<section id="leader" class="screen"><h1>🏆 Leaderboard ในเครื่อง</h1><p class="small">เป็นคะแนนที่บันทึกบนอุปกรณ์นี้ ยังไม่ใช่ตารางออนไลน์ระหว่างผู้เล่น</p><div class="panel" id="leaderList"></div><button onclick="goHome()">กลับหน้าหลัก</button></section>
+</main><div class="footer">IMLA'I · Learn Arabic Grammar · Learn • Practice • Level Up</div>
+</div>
+<script>
+const quiz={
+nahw:[
+{q:'في جملة «إِنَّ الطَّالِبَ مُجْتَهِدٌ»، ما إعراب «الطَّالِبَ»؟',a:['اسم إنَّ منصوب وعلامة نصبه الفتحة','خبر إنَّ مرفوع','مبتدأ مرفوع','مفعول به منصوب'],c:0,e:'إنَّ من الحروف الناسخة؛ تنصب المبتدأ ويسمى اسمها، وترفع الخبر.'},
+{q:'«كَانَ الْجَوُّ مُعْتَدِلًا»؛ ما إعراب «مُعْتَدِلًا»؟',a:['اسم كان مرفوع','خبر كان منصوب','حال منصوب','نعت مجرور'],c:1,e:'كان ترفع الاسم وتنصب الخبر؛ معتدلًا خبر كان منصوب بالفتحة.'},
+{q:'في «لَمْ يَكْتُبُوا الدَّرْسَ»، علامة جزم الفعل «يكتبوا» هي:',a:['السكون','حذف حرف العلة','حذف النون','الفتحة'],c:2,e:'الأفعال الخمسة تجزم بحذف النون؛ وأصلها يكتبون.'},
+{q:'«لَنْ يَسْعَى الْكَسُولُ إِلَى النَّجَاحِ»؛ علامة نصب «يسعى» هي:',a:['الفتحة الظاهرة','الفتحة المقدرة','حذف النون','السكون'],c:1,e:'يسعى فعل معتل الآخر بالألف، وينصب بفتحة مقدرة على الألف.'},
+{q:'ما نوع المنادى في «يَا طَالِبَ الْعِلْمِ اجْتَهِدْ»؟',a:['علم مفرد','نكرة مقصودة','مضاف','شبيه بالمضاف'],c:2,e:'طالبَ مضاف إلى العلم؛ والمنادى المضاف منصوب.'},
+{q:'في «جَاءَ الْمُعَلِّمُ نَفْسُهُ»، كلمة «نفسه» هي:',a:['بدل','توكيد معنوي','نعت','مفعول مطلق'],c:1,e:'نفس من ألفاظ التوكيد المعنوي، وتتبع المؤكَّد في الإعراب.'},
+{q:'«سَافَرْتُ طَلَبًا لِلْعِلْمِ»؛ إعراب «طلبًا» هو:',a:['مفعول به','مفعول لأجله','مفعول مطلق','تمييز'],c:1,e:'يبين سبب السفر؛ فهو مفعول لأجله منصوب.'},
+{q:'في «اِمْتَلَأَ الْإِنَاءُ مَاءً»، «ماءً» تعرب:',a:['حالًا','تمييزًا منصوبًا','مفعولًا به','خبرًا'],c:1,e:'ماءً يزيل إبهام امتلأ؛ فهو تمييز ملفوظ/ملحوظ بحسب التحليل المدرسي، وهنا تمييز نسبة.'},
+{q:'«مَا حَضَرَ إِلَّا خَالِدٌ»؛ نوع الاستثناء:',a:['تام مثبت','تام منفي','ناقص منفي (مفرغ)','منقطع'],c:2,e:'لم يذكر المستثنى منه، والجملة منفية؛ فهو استثناء مفرغ، وخالد فاعل مرفوع.'},
+{q:'في «لَا طَالِبَ عِلْمٍ مَذْمُومٌ»، «طالبَ» هو:',a:['اسم لا النافية للجنس منصوب وهو مضاف','مبتدأ مرفوع','مفعول به','خبر لا'],c:0,e:'لا النافية للجنس تعمل عمل إن؛ واسمها إذا كان مضافًا يكون منصوبًا.'},
+{q:'«رَأَيْتُ الطَّالِبَ الْمُجْتَهِدَ»؛ إعراب «المجتهد»:',a:['حال منصوب','نعت منصوب','بدل مرفوع','مفعول مطلق'],c:1,e:'النعت يتبع المنعوت في الإعراب؛ الطالب منصوب فالمجتهد منصوب.'},
+{q:'«عَادَ الْجُنْدِيُّ مُنْتَصِرًا»؛ «منتصرًا»:',a:['حال منصوب','تمييز','خبر كان','مفعول به'],c:0,e:'يبين هيئة الجندي عند العودة؛ فهو حال منصوب.'},
+{q:'«أَكْرَمْتُ الضَّيْفَ إِكْرَامًا»؛ «إكرامًا»:',a:['مفعول لأجله','مفعول مطلق','مفعول فيه','تمييز'],c:1,e:'مصدر من لفظ الفعل أكرم؛ فهو مفعول مطلق.'},
+{q:'في «الطَّالِبَانِ مُجْتَهِدَانِ»، علامة رفع «الطالبان»:',a:['الضمة','الألف','الواو','ثبوت النون'],c:1,e:'المثنى يرفع بالألف وينصب ويجر بالياء.'},
+{q:'«لَنْ تَهْمِلُوا وَاجِبَكُمْ»؛ علامة نصب «تهملوا»:',a:['الفتحة','حذف النون','حذف حرف العلة','السكون'],c:1,e:'الفعل من الأفعال الخمسة؛ ينصب بحذف النون.'},
+{q:'«مَرَرْتُ بِمُعَلِّمِينَ مُخْلِصِينَ»؛ علامة جر «مخلصين»:',a:['الكسرة','الياء','الفتحة','الألف'],c:1,e:'جمع المذكر السالم يجر بالياء، والنعت يتبع المنعوت.'},
+{q:'«إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ»؛ «المؤمنون» بعد إنما:',a:['اسم إن منصوب','مبتدأ مرفوع','فاعل مرفوع','خبر مرفوع'],c:1,e:'إنما أداة حصر تكف إن عن العمل؛ المؤمنون مبتدأ مرفوع بالواو.'},
+{q:'«ظَنَنْتُ الْمَسْأَلَةَ سَهْلَةً»؛ «سهلةً»:',a:['مفعول به ثانٍ','حال','نعت','خبر إن'],c:0,e:'ظن وأخواتها تنصب مفعولين؛ المسألة مفعول أول وسهلة مفعول ثان.'},
+{q:'في «مَا أَجْمَلَ السَّمَاءَ!» الأسلوب هو:',a:['تعجب قياسي','نداء','استفهام','قسم'],c:0,e:'ما أفعلَه صيغة قياسية للتعجب؛ السماء مفعول به.'},
+{q:'«كُلُّ الطُّلَّابِ حَضَرُوا»؛ «كل» هنا:',a:['توكيد معنوي','فاعل','مبتدأ','مفعول مطلق'],c:2,e:'كل مضاف إلى الطلاب، وهو مبتدأ مرفوع، وجملة حضروا خبره.'}
+],
+qawaid:[
+{q:'اختر الصيغة الصحيحة لاسم الفاعل من «اِسْتَخْرَجَ»:',a:['مُسْتَخْرِجٌ','مُسْتَخْرَجٌ','مُسْتَخْرَجَةٌ','مُسْتَخْرَاجٌ'],c:0,e:'اسم الفاعل من غير الثلاثي يأتي بميم مضمومة وكسر ما قبل الآخر: مُسْتَخْرِج.'},
+{q:'اسم المفعول من «اِحْتَرَمَ» هو:',a:['مُحْتَرِمٌ','مُحْتَرَمٌ','حَرِيمٌ','مُحْتَرِمَةٌ'],c:1,e:'اسم المفعول من غير الثلاثي: ميم مضمومة وفتح ما قبل الآخر.'},
+{q:'المصدر الصريح من «تَعَلَّمَ» هو:',a:['عَالِمٌ','تَعَلُّمٌ','مُتَعَلِّمٌ','مَعْلُومٌ'],c:1,e:'مصدر تفعّل غالبًا على وزن تفعُّل؛ تعلّم تعلُّمًا.'},
+{q:'ما وزن كلمة «مَكْتُوبٌ»؟',a:['مَفْعِلٌ','مَفْعُولٌ','فَاعِلٌ','تَفْعِيلٌ'],c:1,e:'مكتوب على وزن مفعول، وهو اسم مفعول من كتب.'},
+{q:'الفعل «قَالَ» من حيث الصحة والاعتلال:',a:['صحيح سالم','معتل مثال','معتل أجوف','معتل ناقص'],c:2,e:'وسطه حرف علة (الألف)، فهو أجوف.'},
+{q:'الفعل «وَعَدَ» نوعه:',a:['مثال','أجوف','ناقص','لفيف مقرون'],c:0,e:'أوله حرف علة الواو؛ فهو فعل مثال.'},
+{q:'الفعل «دَعَا» نوعه:',a:['مثال','أجوف','ناقص','مهموز'],c:2,e:'آخره حرف علة؛ فهو فعل ناقص.'},
+{q:'صيغة الأمر من «اِسْتَغْفَرَ» للمفرد المذكر:',a:['اِسْتَغْفِرْ','يَسْتَغْفِرُ','مُسْتَغْفِرٌ','اِسْتَغْفَرَ'],c:0,e:'الأمر من استغفر: استغفرْ، بكسر ما قبل الآخر.'},
+{q:'أي الكلمات الآتية جمع تكسير؟',a:['مُعَلِّمُونَ','طَالِبَاتٌ','رِجَالٌ','مُهَنْدِسَانِ'],c:2,e:'رجال جمع تكسير؛ تغير بناء المفرد رجل.'},
+{q:'ما مفرد «صَحَائِفُ»؟',a:['صَحِيفَةٌ','صَحْفٌ','صَاحِفٌ','صَحِيفٌ'],c:0,e:'صحائف جمع تكسير ومفرده صحيفة.'},
+{q:'أي الكلمات ممنوعة من الصرف؟',a:['مَسَاجِدُ','كِتَابٌ','قَلَمٌ','مُعَلِّمٌ'],c:0,e:'مساجد على صيغة منتهى الجموع؛ تمنع من الصرف، وتجر بالفتحة إذا لم تضف ولم تدخلها أل.'},
+{q:'«مَرَرْتُ بِمَسَاجِدَ كَثِيرَةٍ»؛ علامة جر مساجد:',a:['الكسرة','الفتحة نيابة عن الكسرة','الياء','الضمة'],c:1,e:'مساجد ممنوعة من الصرف، وجرت بالفتحة لأنها نكرة غير مضافة ولا معرفة بأل.'},
+{q:'أي تركيب يطابق قاعدة العدد والمعدود (3–10)؟',a:['ثَلَاثَةُ طَالِبَاتٍ','ثَلَاثُ طَالِبَاتٍ','ثَلَاثَةُ طَالِبَةٍ','ثَلَاثَةَ طَالِبَاتٍ'],c:1,e:'الأعداد 3–10 تخالف المعدود تذكيرًا وتأنيثًا؛ طالبات مؤنث، فنقول ثلاث طالبات.'},
+{q:'اختر الصواب في العدد 11 مع «كتاب»:',a:['أَحَدَ عَشَرَ كِتَابًا','إِحْدَى عَشْرَةَ كِتَابًا','أَحَدَ عَشَرَ كُتُبٍ','أَحَدٌ عَشَرَ كِتَابٌ'],c:0,e:'العدد 11 يوافق المعدود في الجزأين، وتمييزه مفرد منصوب: أحد عشر كتابًا.'},
+{q:'أي صيغة صحيحة للمثنى من «فَتًى» في حالة الرفع؟',a:['فَتَيَانِ','فَتَوَانِ','فَتَاءَانِ','فَتْيَانِ'],c:0,e:'المثنى من فتى: فتيان في الرفع، وفتيين في النصب والجر.'},
+{q:'ما جمع المؤنث السالم من «مُسْلِمَةٌ»؟',a:['مُسْلِمُونَ','مُسْلِمَاتٌ','مَسَالِمُ','مُسْلِمَتَانِ'],c:1,e:'تزاد ألف وتاء في جمع المؤنث السالم: مسلمات.'},
+{q:'أي كلمة تحتوي همزة قطع؟',a:['اِسْتِغْفَارٌ','اِبْنٌ','أَكْرَمَ','اِمْرُؤٌ'],c:2,e:'أكرم فعل ماض رباعي، وهمزته همزة قطع.'},
+{q:'أي كلمة همزتها همزة وصل؟',a:['إِكْرَامٌ','أَحْمَدُ','اِنْطَلَقَ','إِنَّ'],c:2,e:'ماضي الخماسي والسداسي وأمرهما ومصدرهما همزتها وصل؛ انطلق خماسي.'},
+{q:'المصدر من «أَكْرَمَ» هو:',a:['كَرَمٌ','إِكْرَامٌ','مُكْرِمٌ','مَكْرَمَةٌ'],c:1,e:'مصدر أفعل غالبًا على إفعال؛ أكرم إكرامًا.'},
+{q:'اسم التفضيل من «كَرُمَ» هو:',a:['أَكْرَمُ','كَارِمٌ','مَكْرُومٌ','كَرِيمٌ'],c:0,e:'اسم التفضيل القياسي على وزن أفعل؛ أكرم.'}
+]};
+const pairs={
+nahw:[
+['المبتدأ','اسم مرفوع يقع غالبًا في أول الجملة الاسمية'],['الخبر','ما يتمم معنى المبتدأ'],['اسم إنَّ','منصوب بعد إن وأخواتها'],['خبر كان','منصوب بعد كان وأخواتها'],['الحال','اسم نكرة منصوب يبين هيئة صاحبه'],['التمييز','اسم نكرة يزيل إبهام ما قبله'],['المفعول المطلق','مصدر منصوب من لفظ الفعل أو معناه'],['المفعول لأجله','مصدر منصوب يبين سبب الفعل'],['المفعول فيه','ظرف زمان أو مكان منصوب'],['النعت','تابع يصف منعوته'],['البدل','تابع مقصود بالحكم'],['التوكيد','تابع يرفع احتمال السهو أو المجاز'],['الفاعل','اسم مرفوع أسند إليه الفعل'],['نائب الفاعل','اسم مرفوع حل محل الفاعل بعد حذفه'],['المضاف إليه','اسم مجرور يأتي بعد المضاف'],['المستثنى','اسم يذكر بعد أداة الاستثناء'],['المنادى','اسم يطلب إقباله بأداة نداء'],['لا النافية للجنس','تنفي الحكم عن جنس اسمها وتعمل عمل إن'],['الأفعال الخمسة','ترفع بثبوت النون وتنصب وتجزم بحذفها'],['المثنى','يرفع بالألف وينصب ويجر بالياء']],
+qawaid:[
+['اسم الفاعل','يدل على من قام بالفعل'],['اسم المفعول','يدل على من وقع عليه الفعل'],['المصدر','اسم يدل على الحدث مجردًا من الزمن'],['الفعل الأجوف','فعل اعتل وسطه'],['الفعل المثال','فعل اعتل أوله'],['الفعل الناقص','فعل اعتل آخره'],['جمع التكسير','جمع يتغير فيه بناء المفرد'],['جمع المذكر السالم','يرفع بالواو وينصب ويجر بالياء'],['جمع المؤنث السالم','يرفع بالضمة وينصب ويجر بالكسرة'],['الممنوع من الصرف','لا يقبل التنوين ويجر بالفتحة بشروط'],['همزة القطع','تنطق في الابتداء والوصل'],['همزة الوصل','تنطق في الابتداء وتسقط في درج الكلام'],['العدد 3–10','يخالف المعدود في التذكير والتأنيث'],['تمييز العدد 11–99','مفرد منصوب'],['اسم التفضيل','يأتي غالبًا على وزن أفعل'],['المثنى','يدل على اثنين أو اثنتين بزيادة ألف ونون أو ياء ونون'],['الفعل الصحيح','ما خلت أصوله من حروف العلة'],['الفعل المعتل','كان أحد أصوله حرف علة'],['مصدر أفعل','يأتي غالبًا على وزن إفعال'],['مصدر تفعّل','يأتي غالبًا على وزن تفعُّل']]
+};
+const orders={
+nahw:[
+['إِنَّ','الطَّالِبَ','مُجْتَهِدٌ'],['كَانَ','الْجَوُّ','جَمِيلًا'],['لَمْ','يَكْتُبِ','الطَّالِبُ','الدَّرْسَ'],['لَنْ','يُهْمِلَ','الْمُجْتَهِدُ','وَاجِبَهُ'],['قَرَأَ','الطَّالِبُ','الْكِتَابَ','قِرَاءَةً'],['عَادَ','الْمُسَافِرُ','مُتْعَبًا'],['يَا','طَالِبَ','الْعِلْمِ','اجْتَهِدْ'],['مَا','حَضَرَ','إِلَّا','مُحَمَّدٌ'],['ظَنَنْتُ','الِامْتِحَانَ','سَهْلًا'],['الطَّالِبَانِ','مُجْتَهِدَانِ'],['إِنَّ','الْمُعَلِّمِينَ','مُخْلِصُونَ'],['لَا','طَالِبَ','عِلْمٍ','مَذْمُومٌ'],['رَأَيْتُ','الطَّالِبَ','الْمُجْتَهِدَ'],['سَافَرْتُ','طَلَبًا','لِلْعِلْمِ'],['امْتَلَأَ','الْإِنَاءُ','مَاءً'],['حَضَرَ','الْمُدِيرُ','نَفْسُهُ'],['الْكِتَابُ','فَوْقَ','الطَّاوِلَةِ'],['يَكْتُبُ','الطَّالِبُ','الرِّسَالَةَ'],['لَا','تُهْمِلْ','وَاجِبَكَ'],['إِنَّمَا','الْمُؤْمِنُونَ','إِخْوَةٌ']],
+qawaid:[
+['الطَّالِبُ','مُجْتَهِدٌ'],['هَذَا','كِتَابٌ','مَفْتُوحٌ'],['الْمُعَلِّمَةُ','تَشْرَحُ','الدَّرْسَ'],['الْمُسْلِمُونَ','يَتَعَاوَنُونَ'],['قَرَأْتُ','ثَلَاثَةَ','كُتُبٍ'],['فِي','الْمَكْتَبَةِ','مَسَاجِدُ','قَرِيبَةٌ'],['هَذَانِ','طَالِبَانِ','مُجْتَهِدَانِ'],['الطَّالِبَاتُ','مُجْتَهِدَاتٌ'],['الْعِلْمُ','أَنْفَعُ','مِنَ','الْمَالِ'],['الْكِتَابُ','مَقْرُوءٌ'],['الْمُعَلِّمُ','مُكْرِمٌ','ضَيْفَهُ'],['اِسْتَغْفَرَ','الرَّجُلُ','رَبَّهُ'],['الْوَعْدُ','صَادِقٌ'],['دَعَا','الْمُؤْمِنُ','رَبَّهُ'],['الطَّالِبُ','الْمُسْتَخْرِجُ','لِلْمَعْلُومَاتِ'],['أَكْرَمَ','الْمُضِيفُ','ضَيْفَهُ'],['إِنَّ','الْقِرَاءَةَ','مُفِيدَةٌ'],['هَذِهِ','مَدْرَسَةٌ','كَبِيرَةٌ'],['يَحْتَرِمُ','الطَّالِبُ','مُعَلِّمَهُ'],['الْمُجْتَهِدُ','أَفْضَلُ','مِنَ','الْكَسُولِ']]
+};
+let category='nahw',mode='quiz',difficulty='hard',items=[],index=0,score=0,timeLeft=25,timer=null,locked=false,soundOn=true,player='Player',review=[],selectedMatch=null,matched=0,orderChosen=[];
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function saveName(){player=$('nickname').value.trim()||'Player';localStorage.setItem('imlai_name',player);show('setup')}
+function chooseCategory(c){category=c;$('setupTitle').textContent=c==='nahw'?'النَّحْوُ · Nahw':'الْقَوَاعِدُ · Qawaid';show('setup')}
+function setDifficulty(d,b){difficulty=d;b.parentElement.querySelectorAll('button').forEach(x=>x.style.outline='');b.style.outline='4px solid #17212b'}
+function setMode(m,b){mode=m;b.parentElement.querySelectorAll('button').forEach(x=>x.style.outline='');b.style.outline='4px solid #17212b'}
+function startGame(){clearInterval(timer);index=0;score=0;review=[];matched=0;selectedMatch=null;
+ if(mode==='quiz')items=quiz[category].map(x=>({...x}));
+ if(mode==='matching')items=pairs[category].map(x=>({term:x[0],def:x[1]}));
+ if(mode==='ordering')items=orders[category].map(x=>({words:x.slice(),correct:x.slice()}));
+ show('game');renderQuestion()}
+function setClock(){timeLeft=difficulty==='expert'?18:difficulty==='hard'?22:30;$('time').textContent=timeLeft;timer=setInterval(()=>{timeLeft--;$('time').textContent=timeLeft;if(timeLeft<=5&&timeLeft>0)beep(540,70);if(timeLeft<=0){clearInterval(timer);if(!locked){locked=true;timeUp()}}},1000)}
+function renderQuestion(){locked=false;$('feedback').textContent='';$('explanation').classList.add('hidden');$('nextBtn').classList.add('hidden');$('submitBtn').classList.add('hidden');$('qCount').textContent=`ข้อ ${index+1}/20`;$('scoreNow').textContent=`คะแนน ${score}`;$('bar').style.width=(index/20*100)+'%';$('gameLabel').textContent=(category==='nahw'?'NAHW':'QAWAID')+' · '+mode.toUpperCase();$('arabic').textContent='';$('answerArea').innerHTML='';setClock();
+ if(mode==='quiz')renderQuiz();else if(mode==='matching')renderMatching();else renderOrdering()}
+function renderQuiz(){let q=items[index];$('prompt').textContent=q.q;let area=$('answerArea');q.a.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.dir=/[\u0600-\u06FF]/.test(v)?'rtl':'auto';b.onclick=()=>answerQuiz(i,b);area.appendChild(b)})}
+function answerQuiz(i,b){if(locked)return;locked=true;clearInterval(timer);let q=items[index],ok=i===q.c;if(ok){addPoints();b.classList.add('correct');$('feedback').textContent='ถูกต้อง! +คะแนน';playJingle([[660,70],[880,95]])}else{b.classList.add('wrong');$('feedback').textContent='ยังไม่ถูก · คำตอบ: '+q.a[q.c];playJingle([[220,100],[165,130]]);$('answerArea').querySelectorAll('button').forEach((x,j)=>{if(j===q.c)x.classList.add('correct')})}record(ok,q.a[q.c],q.e);showNext()}
+function renderMatching(){let q=items[index];$('prompt').textContent='จับคู่คำศัพท์กับความหมายที่ถูกต้อง';$('arabic').textContent=q.term;let defs=pairs[category].map(x=>x[1]);let shuffled=defs.slice().sort(()=>Math.random()-.5);let area=$('answerArea');area.className='matchgrid';shuffled.forEach((d,i)=>{let b=document.createElement('button');b.className='matchitem';b.textContent=d;b.onclick=()=>chooseMatch(d,b);area.appendChild(b)});$('feedback').textContent='เลือกความหมายที่ตรงกับคำศัพท์ด้านบน'}
+function chooseMatch(d,b){if(locked||b.classList.contains('done'))return;let q=items[index];if(d===q.def){b.classList.add('done');locked=true;clearInterval(timer);addPoints();$('feedback').textContent='จับคู่ถูกต้อง!';record(true,q.term+' — '+q.def,'จับคู่คำศัพท์และความหมายได้ถูกต้อง');playTone(760,120);showNext()}else{b.classList.add('wrong');$('feedback').textContent='ยังไม่ใช่ ลองเลือกอีกครั้ง';playJingle([[220,90],[165,90]]);setTimeout(()=>b.classList.remove('wrong'),450)}}
+function renderOrdering(){let q=items[index];$('prompt').textContent='แตะคำทีละคำเพื่อเรียงเป็นประโยคที่ถูกต้อง';let scrambled=q.words.slice().sort(()=>Math.random()-.5);$('arabic').textContent='';let area=$('answerArea');area.className='';area.style.display='block';let built=document.createElement('div');built.className='built';built.id='built';built.textContent='แตะคำด้านล่างเพื่อเริ่มเรียง';area.appendChild(built);let bank=document.createElement('div');bank.className='wordbank';bank.id='wordbank';scrambled.forEach((w,i)=>{let b=document.createElement('button');b.textContent=w;b.onclick=()=>addWord(w,b);bank.appendChild(b)});area.appendChild(bank);orderChosen=[];$('submitBtn').classList.remove('hidden')}
+function addWord(w,b){if(locked||b.disabled)return;if(orderChosen.length===0)$('built').textContent='';orderChosen.push(w);b.disabled=true;let t=document.createElement('button');t.textContent=w;t.onclick=()=>{orderChosen=orderChosen.filter((_,i)=>i!==Number(t.dataset.i));renderBuilt();[...$('wordbank').children].forEach(x=>{if(x.textContent===w&&x.disabled){x.disabled=false;return}})};t.dataset.i=orderChosen.length-1;$('built').appendChild(t)}
+function renderBuilt(){$('built').innerHTML='';if(!orderChosen.length){$('built').textContent='แตะคำด้านล่างเพื่อเริ่มเรียง';return}orderChosen.forEach((w,i)=>{let t=document.createElement('button');t.textContent=w;t.onclick=()=>{orderChosen.splice(i,1);renderBuilt();[...$('wordbank').children].forEach(x=>{if(x.textContent===w&&x.disabled){x.disabled=false;return}})};$('built').appendChild(t)})}
+function submitOrder(){if(locked)return;let q=items[index],ok=orderChosen.join(' ')===q.correct.join(' ');locked=true;clearInterval(timer);if(ok){addPoints();$('feedback').textContent='เรียงประโยคถูกต้อง!';playJingle([[660,70],[880,95]])}else{$('feedback').textContent='ยังไม่ถูก ลำดับที่ถูกต้องคือ';$('arabic').textContent=q.correct.join(' ');playTone(180,170)}record(ok,q.correct.join(' '),'เรียงคำให้เป็นประโยคภาษาอาหรับที่ถูกต้อง');showNext()}
+function addPoints(){score+=difficulty==='expert'?20:difficulty==='hard'?15:10;$('scoreNow').textContent='คะแนน '+score}
+function record(ok,answer,explain){review.push({ok,answer,explain});$('explanation').textContent='หลักการ: '+explain;$('explanation').classList.remove('hidden')}
+function showNext(){$('nextBtn').classList.remove('hidden');$('submitBtn').classList.add('hidden')}
+function timeUp(){let q=items[index];let ans=mode==='quiz'?q.a[q.c]:mode==='matching'?q.def:q.correct.join(' ');$('feedback').textContent='หมดเวลา! เฉลย: '+ans;record(false,ans,'หมดเวลาตอบ');showNext();playJingle([[330,90],[220,180]])}
+function nextQuestion(){index++;if(index>=20)finish();else{let area=$('answerArea');area.className='answers';area.style.display='grid';renderQuestion()}}
+function finish(){clearInterval(timer);let xp=Number(localStorage.getItem('imlai_xp')||0)+score;localStorage.setItem('imlai_xp',xp);let best=Math.max(Number(localStorage.getItem('imlai_best')||0),score);localStorage.setItem('imlai_best',best);let all=JSON.parse(localStorage.getItem('imlai_scores')||'[]');all.push({name:player,score,date:new Date().toLocaleDateString('th-TH'),category,mode});all.sort((a,b)=>b.score-a.score);localStorage.setItem('imlai_scores',JSON.stringify(all.slice(0,10)));$('resultName').textContent=player;$('resultScore').textContent=score+' / '+(20*(difficulty==='expert'?20:difficulty==='hard'?15:10));$('resultMessage').textContent=score>=240?'ยอดเยี่ยม! ระดับนักไวยากรณ์ตัวจริง':score>=160?'ทำได้ดีมาก ทบทวนจุดที่พลาดอีกนิด':'กลับไปทบทวนกฎ แล้วลองใหม่ได้!';$('resultXp').textContent='+'+score+' XP';$('review').innerHTML=review.map((r,i)=>`<li>${r.ok?'✅':'❌'} <b>${escapeHtml(r.answer)}</b><br><span class="small">${escapeHtml(r.explain)}</span></li>`).join('');show('result');playJingle([[523,90],[659,90],[784,110],[1046,180]])}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function refreshHome(){let xp=Number(localStorage.getItem('imlai_xp')||0);$('homeXp').textContent=xp+' XP · Level '+(Math.floor(xp/200)+1);$('homeBest').textContent=(localStorage.getItem('imlai_best')||0)+' คะแนน'}
+function goHome(){clearInterval(timer);show('home');refreshHome()}
+let audioCtx=null;
+function getAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return audioCtx}
+function toggleSound(){soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 เสียงเปิด':'🔇 เสียงปิด';if(soundOn){getAudio();playTone(660,75)}}
+function playTone(f,d){if(!soundOn)return;try{const c=getAudio();if(!c)return;const o=c.createOscillator(),g=c.createGain(),now=c.currentTime;o.type='square';o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.045,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+d/1000);o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+d/1000+.02)}catch(e){}}
+function playJingle(notes){if(!soundOn)return;notes.forEach((n,i)=>setTimeout(()=>playTone(n[0],n[1]),i*105))}
+function beep(f,d){playTone(f,d)}
+// One short retro click for every enabled button; audio is unlocked by the first tap on Android.
+document.addEventListener('click',function(e){const b=e.target.closest('button');if(b&&!b.disabled&&soundOn){getAudio();playTone(420,35)}},true);
+function openLeader(){let a=JSON.parse(localStorage.getItem('imlai_scores')||'[]');$('leaderList').innerHTML=a.length?a.map((x,i)=>`<p>${i+1}. <b>${escapeHtml(x.name)}</b> — ${x.score} คะแนน <span class="small">${x.category.toUpperCase()} · ${x.mode} · ${x.date}</span></p>`).join(''):'ยังไม่มีคะแนน';show('leader')}
+$('nickname').value=localStorage.getItem('imlai_name')||'';refreshHome();
+</script>
+</body>
+</html>
